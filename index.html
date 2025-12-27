@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Meta Tag Social (WhatsApp, Facebook, etc.) -->
+    <title>Bivio.doc | Il Portale delle Avventure a Bivi</title>
+    <meta name="description" content="Esplora mondi infiniti, recensioni di librigame e guide alla scrittura. La tua prossima avventura inizia con un bivio.">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tuosito.it/">
+    <meta property="og:title" content="Bivio.doc | Il Portale delle Avventure a Bivi">
+    <meta property="og:description" content="Recensioni, classifiche e mappe interattive per veri appassionati di librigame. Scelta la tua strada?">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&q=80&w=1200">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Bivio.doc | Il Portale dei Librigame">
+    <meta property="twitter:description" content="Il punto di riferimento per i lettori di avventure testuali.">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&q=80&w=1200">
+
+    <!-- Script e Font -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;700&family=MedievalSharp&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Crimson Pro', serif;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            scroll-behavior: smooth;
+        }
+        .medieval-font {
+            font-family: 'MedievalSharp', cursive;
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+        }
+        .btn-bivio {
+            transition: all 0.3s ease;
+            border: 1px solid #d4af37;
+        }
+        .btn-bivio:hover {
+            background-color: #d4af37;
+            color: #1a1a1a;
+        }
+        /* Stili per la Mappa */
+        .map-node {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+        .map-node:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 15px #d4af37);
+        }
+        .map-line {
+            stroke: #444;
+            stroke-dasharray: 5;
+            animation: dash 20s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: -100; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header / Navigazione -->
+    <header class="fixed w-full z-50 bg-black bg-opacity-80 border-b border-yellow-900/30 backdrop-blur-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl font-bold text-yellow-600 medieval-font">BIVIO.DOC</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-bold">
+                <a href="#blog" class="hover:text-yellow-500 transition">Archivio</a>
+                <a href="#mappa" class="hover:text-yellow-500 transition">Mappa</a>
+                <a href="#classifica" class="hover:text-yellow-500 transition">Top List</a>
+                <a href="#join" class="hover:text-yellow-500 transition">Contatti</a>
+            </div>
+            <button class="md:hidden text-yellow-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-screen flex items-center justify-center text-center px-6 pt-20">
+        <div class="max-w-3xl">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 medieval-font text-white leading-tight">
+                La tua prossima avventura inizia con un bivio.
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 text-gray-300">
+                Esplora i mondi infiniti dei librigame. Dalle terre di Lupo Solitario ai labirinti della Morte, siamo la tua bussola narrativa.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#blog" class="px-8 py-4 bg-yellow-700 hover:bg-yellow-600 text-white font-bold rounded shadow-lg transition-all text-lg uppercase tracking-wider">
+                    Sfoglia l'Archivio
+                </a>
+                <a href="#mappa" class="px-8 py-4 btn-bivio text-yellow-500 font-bold rounded transition-all text-lg uppercase tracking-wider">
+                    Esplora la Mappa
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sezione Statistiche -->
+    <section class="py-20 bg-zinc-900 border-b border-zinc-800">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-12 text-center">
+                <div>
+                    <div class="text-yellow-600 text-4xl mb-4 medieval-font">500+</div>
+                    <h3 class="text-xl font-bold mb-2">Recensioni</h3>
+                    <p class="text-gray-400">Dai classici anni '80 alle ultime uscite indipendenti.</p>
+                </div>
+                <div>
+                    <div class="text-yellow-600 text-4xl mb-4 medieval-font">12k+</div>
+                    <h3 class="text-xl font-bold mb-2">Lettori Attivi</h3>
+                    <p class="text-gray-400">Una community di avventurieri pronti a condividere scelte.</p>
+                </div>
+                <div>
+                    <div class="text-yellow-600 text-4xl mb-4 medieval-font">?</div>
+                    <h3 class="text-xl font-bold mb-2">Finali Possibili</h3>
+                    <p class="text-gray-400">Perché in un librogame, sei tu l'unico protagonista.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mappa dell'Avventura Interattiva -->
+    <section id="mappa" class="py-24 bg-black overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold medieval-font text-yellow-600">Mappa delle Terre Narrative</h2>
+                <p class="text-gray-400 mt-4">Scegli il tuo percorso cliccando sui nodi del destino.</p>
+            </div>
+            
+            <div class="relative max-w-4xl mx-auto h-[400px] border border-zinc-800 rounded-2xl bg-[url('https://www.transparenttextures.com/patterns/parchment.png')] bg-zinc-900/50 flex items-center justify-center">
+                <svg class="absolute inset-0 w-full h-full pointer-events-none">
+                    <line x1="20%" y1="50%" x2="50%" y2="25%" class="map-line" stroke-width="2" />
+                    <line x1="20%" y1="50%" x2="50%" y2="75%" class="map-line" stroke-width="2" />
+                    <line x1="50%" y1="25%" x2="80%" y2="50%" class="map-line" stroke-width="2" />
+                    <line x1="50%" y1="75%" x2="80%" y2="50%" class="map-line" stroke-width="2" />
+                </svg>
+
+                <div class="absolute left-[15%] top-[45%] map-node text-center" onclick="location.href='#blog'">
+                    <div class="w-16 h-16 bg-yellow-900 border-2 border-yellow-600 rounded-full flex items-center justify-center mb-2 shadow-2xl">
+                        <svg class="w-8 h-8 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <span class="text-xs uppercase font-bold tracking-tighter">Inizio Quest</span>
+                </div>
+
+                <div class="absolute left-[45%] top-[15%] map-node text-center">
+                    <div class="w-20 h-20 bg-zinc-800 border-2 border-zinc-600 rounded-full flex items-center justify-center mb-2 shadow-2xl">
+                        <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    </div>
+                    <span class="text-xs uppercase font-bold tracking-tighter">Recensioni</span>
+                </div>
+
+                <div class="absolute left-[45%] top-[65%] map-node text-center">
+                    <div class="w-20 h-20 bg-zinc-800 border-2 border-zinc-600 rounded-full flex items-center justify-center mb-2 shadow-2xl">
+                        <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    <span class="text-xs uppercase font-bold tracking-tighter">Community</span>
+                </div>
+
+                <div class="absolute left-[75%] top-[40%] map-node text-center">
+                    <div class="w-24 h-24 bg-yellow-600 border-4 border-yellow-900 rounded-full flex items-center justify-center mb-2 shadow-[0_0_30px_rgba(212,175,55,0.4)]">
+                        <svg class="w-12 h-12 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.382-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path></svg>
+                    </div>
+                    <span class="text-sm font-bold medieval-font text-yellow-500">Tesoro Finale</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog / Anteprima Articoli -->
+    <section id="blog" class="py-20 bg-zinc-900 border-y border-zinc-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-12 text-center medieval-font uppercase tracking-widest">Ultime Voci dal Grimorio</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <article class="bg-black border border-zinc-800 rounded-lg overflow-hidden card-hover transition-all">
+                    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=800" alt="Recensione" class="w-full h-48 object-cover opacity-60">
+                    <div class="p-6">
+                        <span class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Recensione</span>
+                        <h3 class="text-xl font-bold mt-2 mb-4">L'eredità di Joe Dever</h3>
+                        <p class="text-gray-400 mb-6 text-sm">Perché Lupo Solitario continua a dominare le classifiche dopo 40 anni...</p>
+                        <a href="#" class="text-yellow-500 font-bold hover:underline">Leggi di più &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="bg-black border border-zinc-800 rounded-lg overflow-hidden card-hover transition-all">
+                    <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&q=80&w=800" alt="Guide" class="w-full h-48 object-cover opacity-60">
+                    <div class="p-6">
+                        <span class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Guide</span>
+                        <h3 class="text-xl font-bold mt-2 mb-4">Mappare il Destino</h3>
+                        <p class="text-gray-400 mb-6 text-sm">I segreti per scrivere un bivio narrativo perfetto senza creare paradossi...</p>
+                        <a href="#" class="text-yellow-500 font-bold hover:underline">Leggi di più &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="bg-black border border-zinc-800 rounded-lg overflow-hidden card-hover transition-all">
+                    <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?auto=format&fit=crop&q=80&w=800" alt="Novità" class="w-full h-48 object-cover opacity-60">
+                    <div class="p-6">
+                        <span class="text-yellow-600 text-xs font-bold uppercase tracking-widest">Novità</span>
+                        <h3 class="text-xl font-bold mt-2 mb-4">Classifica 2024</h3>
+                        <p class="text-gray-400 mb-6 text-sm">Dall'horror al fantasy classico, ecco i titoli imperdibili di quest'anno...</p>
+                        <a href="#" class="text-yellow-500 font-bold hover:underline">Leggi di più &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- La Classifica dei Saggi -->
+    <section id="classifica" class="py-24 bg-black">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-4xl font-bold mb-12 text-center medieval-font text-yellow-600">La Classifica dei Saggi</h2>
+            <div class="overflow-x-auto bg-zinc-900 rounded-xl border border-yellow-900/20 shadow-2xl">
+                <table class="w-full text-left">
+                    <thead class="bg-yellow-900/20 border-b border-yellow-900/30">
+                        <tr>
+                            <th class="px-6 py-4 text-yellow-500 font-bold uppercase text-sm">Pos.</th>
+                            <th class="px-6 py-4 text-yellow-500 font-bold uppercase text-sm">Titolo Librogame</th>
+                            <th class="px-6 py-4 text-yellow-500 font-bold uppercase text-sm">Voto Community</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-zinc-800">
+                        <tr class="hover:bg-zinc-800/50 transition">
+                            <td class="px-6 py-4 font-bold text-yellow-600">01</td>
+                            <td class="px-6 py-4">Lupo Solitario: I Signori delle Tenebre</td>
+                            <td class="px-6 py-4 flex items-center">
+                                <span class="mr-2">9.8</span>
+                                <div class="flex text-yellow-500">?????</div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-zinc-800/50 transition">
+                            <td class="px-6 py-4 font-bold text-gray-400">02</td>
+                            <td class="px-6 py-4">Il Labirinto Mortale (Fighting Fantasy)</td>
+                            <td class="px-6 py-4 flex items-center">
+                                <span class="mr-2">9.2</span>
+                                <div class="flex text-yellow-500">?????</div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-zinc-800/50 transition">
+                            <td class="px-6 py-4 font-bold text-gray-400">03</td>
+                            <td class="px-6 py-4">Oberon: Il Giovane Mago</td>
+                            <td class="px-6 py-4 flex items-center">
+                                <span class="mr-2">8.9</span>
+                                <div class="flex text-yellow-500">?????</div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-center mt-6 text-gray-500 italic text-sm">Vota anche tu i tuoi preferiti nell'area membri!</p>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="join" class="py-20 bg-yellow-900/10 border-t border-yellow-900/30">
+        <div class="container mx-auto px-6 text-center max-w-2xl">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 medieval-font">Ricevi una nuova Quest ogni mese</h2>
+            <form class="flex flex-col md:flex-row gap-4 mt-8" onsubmit="event.preventDefault();">
+                <input type="email" placeholder="La tua email da avventuriero" class="flex-grow px-6 py-4 bg-zinc-800 border border-zinc-700 rounded focus:outline-none focus:border-yellow-600 text-white shadow-inner">
+                <button class="px-8 py-4 bg-yellow-600 hover:bg-yellow-500 text-black font-bold rounded transition-all shadow-lg active:scale-95">
+                    Inizia l'Iscrizione
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-zinc-900">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm">
+            <div class="text-yellow-600 text-xl font-bold medieval-font mb-4 md:mb-0">BIVIO.DOC</div>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-white transition">Privacy</a>
+                <a href="#" class="hover:text-white transition">Autori</a>
+                <a href="#" class="hover:text-white transition">Supporto</a>
+            </div>
+            <div class="mt-4 md:mt-0 italic">"Pagina 400: Hai completato la lettura."</div>
+        </div>
+    </footer>
+
+    <script>
+        // Effetto Header su Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.replace('py-4', 'py-2');
+                header.style.backgroundColor = 'rgba(0,0,0,0.95)';
+            } else {
+                header.classList.replace('py-2', 'py-4');
+                header.style.backgroundColor = 'rgba(0,0,0,0.8)';
+            }
+        });
+    </script>
+</body>
+</html>
